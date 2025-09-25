@@ -2,7 +2,12 @@
 
 import React, { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Award, ChevronLeft, ChevronRight, ExternalLink, Calendar, Play, Pause } from 'lucide-react'
+import { Award, ChevronLeft, ChevronRight, ExternalLink, Calendar, Play, Pause, FileText } from 'lucide-react'
+
+// Import certificate images
+import Crayond from '../assets/cert/crayon.jpg'
+import NaalaiyaKalam from '../assets/cert/naalaiyakalam.jpg'
+import Sakthi from '../assets/cert/sakthi.jpg'
 
 const CertificationsSection = () => {
   const [currentSlide, setCurrentSlide] = useState(0)
@@ -11,39 +16,48 @@ const CertificationsSection = () => {
   const certifications = [
     {
       id: 1,
-      title: "AWS Cloud Practitioner",
-      issuer: "Amazon Web Services",
-      issueDate: "March 2024",
-      credentialId: "AWS-CP-2024-001",
-      description: "Foundational understanding of AWS Cloud services, security, architecture, pricing, and support. Demonstrates knowledge of cloud concepts and AWS services.",
-      skills: ["Cloud Computing", "AWS Services", "Security", "Pricing Models"],
-      verifyLink: "https://aws.amazon.com/verification/cp-2024-001",
-      image: "/api/placeholder/400/300",
-      color: "from-orange-500 to-yellow-500"
+      title: "Crayon'd Full-Stack Internship",
+      issuer: "Crayon'd",
+      type: "Internship Certificate",
+      issueDate: "July 30, 2025",
+      duration: "September 19th 2024 to April 5th 2025",
+      description: "Completed internship in Full-Stack Development Program with rigorous learning sessions and real-world product development experience.",
+      skills: ["Realworld Products", "Continuous Learning", "Practical Applications"],
+      verifyLink: "https://drive.google.com/file/d/1-d3c5aEl6tAkJB7wDBzjC3XjoTqZ5Vlx/view?usp=sharing",
+      certificateId: "CFSDP2025-030",
+      image: Crayond,
+      color: "from-orange-400 to-yellow-500",
+      authority: "Makesh, Founder & Chief Executive Officer"
     },
     {
       id: 2,
-      title: "React Developer Certification",
-      issuer: "Meta (Facebook)",
-      issueDate: "January 2024", 
-      credentialId: "META-REACT-2024-007",
-      description: "Advanced React development skills including hooks, context, performance optimization, and modern React patterns. Covers state management and component architecture.",
-      skills: ["React.js", "Hooks", "State Management", "Component Design"],
-      verifyLink: "https://meta.com/certificates/react-2024-007",
-      image: "/api/placeholder/400/300",
-      color: "from-blue-500 to-cyan-500"
+      title: "Sakthi Hackathon 1.0",
+      issuer: "Dr. Mahalingam College of Engineering and Technology",
+      type: "Certificate of Appreciation",
+      issueDate: "August 13-14, 2025",
+      duration: "24 Hours National Level Event",
+      description: "Recognized for valuable participation and performance in 24 Hours National Level hackathon with exceptional problem-solving skills.",
+      skills: ["Problem Solving", "Team Collaboration", "Innovation"],
+      verifyLink: "https://drive.google.com/file/d/1B-jBGFFs8bdPeSWUGYderobdJenUGmc7/view?usp=sharing",
+      certificateId: "SAKTHI-2025",
+      image: Sakthi,
+      color: "from-blue-500 to-purple-600",
+      authority: "Dr. R. Sudhakar (Associate Dean) & Dr. P. Govindasamy (Principal)"
     },
     {
       id: 3,
-      title: "Full Stack Web Development",
-      issuer: "freeCodeCamp",
-      issueDate: "November 2023",
-      credentialId: "FCC-FSWD-2023-445",
-      description: "Comprehensive full-stack development certification covering frontend and backend technologies, databases, APIs, and deployment strategies.",
-      skills: ["JavaScript", "Node.js", "MongoDB", "React", "Express.js"],
-      verifyLink: "https://freecodecamp.org/certification/fswd-2023-445",
-      image: "/api/placeholder/400/300",
-      color: "from-green-500 to-emerald-500"
+      title: "Naalaiya Kalam'24",
+      issuer: "Bannari Amman Institute of Technology",
+      type: "Certificate of Participation",
+      issueDate: "November 2024",
+      duration: "Event organized by Makkal Sinthanai Peravai",
+      description: "Participated in NAALAIYA KALAM'24 event focusing on educational and cultural development initiatives.",
+      skills: ["Leadership", "Community Engagement", "Cultural Awareness"],
+      verifyLink: "https://drive.google.com/file/d/1NezEzSW5ofoVTeUNdkD72wMatQ1tsZYt/view?usp=sharing",
+      certificateId: "NK2024-PARTICIPATION",
+      image: NaalaiyaKalam,
+      color: "from-green-500 to-teal-600",
+      authority: "Ms Prasannakiruba G S & Dr Kalaiyarasi M (Co-ordinators)"
     }
   ]
 
@@ -52,7 +66,7 @@ const CertificationsSection = () => {
     if (isAutoPlaying) {
       const interval = setInterval(() => {
         setCurrentSlide((prev) => (prev + 1) % certifications.length)
-      }, 5000)
+      }, 20000)
       return () => clearInterval(interval)
     }
   }, [isAutoPlaying, certifications.length])
@@ -110,7 +124,7 @@ const CertificationsSection = () => {
   }
 
   return (
-    <section className="py-15 scroll-section ">
+    <section className="py-20 scroll-section bg-background">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           variants={containerVariants}
@@ -126,20 +140,20 @@ const CertificationsSection = () => {
               whileHover={{ scale: 1.05 }}
             >
               <Award className="w-4 h-4" />
-              Certifications
+              Certifications & Achievements
             </motion.div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
-              Professional <span className="text-primary bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">Credentials</span>
+              Certifications & <span className="text-primary bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">Achievements</span>
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Certified expertise in modern web technologies and cloud platforms
+              Certified expertise and achievements in technology and innovation
             </p>
           </motion.div>
 
           {/* Slider Container */}
           <motion.div variants={itemVariants} className="relative">
             {/* Main Slider */}
-            <div className="relative h-[500px] lg:h-[400px] overflow-hidden rounded-3xl bg-card/50 backdrop-blur-sm border border-border/50 shadow-2xl">
+            <div className="relative h-[600px] lg:h-[500px] overflow-hidden rounded-3xl bg-card/50 backdrop-blur-sm border border-border/50 shadow-2xl">
               <AnimatePresence mode="wait" custom={1}>
                 <motion.div
                   key={currentSlide}
@@ -155,52 +169,90 @@ const CertificationsSection = () => {
                   className="absolute inset-0"
                 >
                   <div className="grid lg:grid-cols-2 h-full">
-                    {/* Certificate Image */}
-                    <div className={`relative bg-gradient-to-br ${certifications[currentSlide].color} p-8 flex items-center justify-center`}>
-                      <div className="absolute inset-0 bg-black/10" />
-                      <div className="relative z-10 text-center text-white space-y-4">
-                        <div className="w-20 h-20 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center mx-auto mb-6">
-                          <Award className="w-10 h-10 text-white" />
-                        </div>
-                        <div className="space-y-2">
-                          <h3 className="text-2xl lg:text-3xl font-bold">
-                            {certifications[currentSlide].title}
-                          </h3>
-                          <p className="text-white/80 text-lg">
-                            {certifications[currentSlide].issuer}
-                          </p>
-                        </div>
-                        {/* Certificate placeholder */}
-                        <div className="w-full max-w-xs aspect-[4/3] bg-white/10 backdrop-blur-sm rounded-xl border border-white/20 flex items-center justify-center mt-6">
-                          <div className="text-center">
-                            <Award className="w-12 h-12 text-white/60 mx-auto mb-2" />
-                            <p className="text-white/60 text-sm">Certificate Image</p>
+                    {/* Certificate Image Display */}
+                    <div className="relative bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-800 dark:to-slate-900 flex items-center justify-center">
+                      {/* Certificate Image */}
+                      <div className="w-full  h-full bg-background rounded-xl shadow-2xl overflow-hidden border border-border/20 relative group">
+                        <img
+                          src={certifications[currentSlide].image.src || certifications[currentSlide].image}
+                          alt={`${certifications[currentSlide].title} Certificate`}
+                          className="w-full h-full object-fill rounded-xl p-1 transition-transform duration-300 group-hover:scale-105"
+                        />
+                        
+                        {/* Drive Link Overlay */}
+                        <motion.a
+                          href={certifications[currentSlide].verifyLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="absolute inset-0 bg-black/0 hover:bg-black/10 transition-all duration-300 flex items-center justify-center opacity-0 hover:opacity-100"
+                          whileHover={{ scale: 1.02 }}
+                        >
+                          <div className="bg-white/90 backdrop-blur-sm px-4 py-2 rounded-full flex items-center gap-2 shadow-lg">
+                            <ExternalLink className="w-4 h-4 text-primary" />
+                            <span className="text-sm font-medium text-primary">View in Drive</span>
                           </div>
-                        </div>
+                        </motion.a>
                       </div>
+                      
+                      {/* Floating Certificate Type Badge */}
+                      <div className="absolute top-6 left-6 bg-primary text-primary-foreground px-3 py-1 rounded-full text-sm font-medium shadow-lg">
+                        Certifications
+                      </div>
+
+                      {/* <div className="absolute bottom-9 right-6 bg-card/90 backdrop-blur-sm text-muted-foreground px-3 py-1 rounded-full text-xs font-mono border border-border/50">
+                        ID: {certifications[currentSlide].certificateId}
+                      </div> */}
                     </div>
 
                     {/* Certificate Details */}
-                    <div className="p-8 lg:p-12 flex flex-col justify-center space-y-6">
-                      <div className="space-y-4">
-                        <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                          <Calendar className="w-4 h-4" />
-                          <span>Issued: {certifications[currentSlide].issueDate}</span>
-                        </div>
-                        
-                        <p className="text-muted-foreground leading-relaxed">
-                          {certifications[currentSlide].description}
+                    <div className="p-8 lg:p-12 flex flex-col justify-start space-y-6 bg-card/30">
+                      {/* Header Section */}
+                      <div className="space-y-3">
+                        <h3 className="text-2xl lg:text-3xl font-bold text-foreground leading-tight">
+                          {certifications[currentSlide].title}
+                        </h3>
+                        <p className="text-lg font-semibold text-primary">
+                          {certifications[currentSlide].issuer}
                         </p>
                       </div>
 
+                      {/* Meta Information */}
+                      <div className="space-y-3">
+                        <div className="flex items-start gap-3">
+                          <Calendar className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
+                          <div className="space-y-1">
+                            <div className="text-sm font-medium text-foreground">Issued: {certifications[currentSlide].issueDate}</div>
+                            {certifications[currentSlide].duration && (
+                              <div className="text-sm text-muted-foreground">Duration: {certifications[currentSlide].duration}</div>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                        
+                      {/* Description */}
+                      <div className="space-y-3">
+                        <p className="text-muted-foreground leading-relaxed">
+                          {certifications[currentSlide].description}
+                        </p>
+
+                        {certifications[currentSlide].authority && (
+                          <div className="text-sm text-muted-foreground pt-2 border-t border-border/30">
+                            <span className="font-medium">Authority:</span> {certifications[currentSlide].authority}
+                          </div>
+                        )}
+                      </div>
+
                       {/* Skills */}
-                      <div>
-                        <h4 className="font-semibold text-foreground mb-3">Key Skills</h4>
+                      <div className="space-y-3">
+                        <h4 className="font-semibold text-foreground flex items-center gap-2">
+                          <div className="w-2 h-2 bg-primary rounded-full" />
+                          Key Skills & Areas
+                        </h4>
                         <div className="flex flex-wrap gap-2">
                           {certifications[currentSlide].skills.map((skill, index) => (
                             <span
                               key={index}
-                              className="bg-primary/10 text-primary px-3 py-1.5 rounded-lg text-sm font-medium"
+                              className="bg-primary/10 text-primary px-3 py-1.5 rounded-full text-sm font-medium border border-primary/20 hover:bg-primary/20 transition-all duration-300"
                             >
                               {skill}
                             </span>
@@ -208,24 +260,20 @@ const CertificationsSection = () => {
                         </div>
                       </div>
 
-                      {/* Credential Info & Verify Link */}
-                      <div className="space-y-4">
-                        <div className="text-sm text-muted-foreground">
-                          <span className="font-medium">Credential ID:</span> {certifications[currentSlide].credentialId}
-                        </div>
-                        
+                      {/* Action Button */}
+                      {/* <div className="pt-4">
                         <motion.a
                           href={certifications[currentSlide].verifyLink}
                           target="_blank"
                           rel="noopener noreferrer"
                           whileHover={{ scale: 1.05, y: -2 }}
                           whileTap={{ scale: 0.95 }}
-                          className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-xl font-semibold hover:bg-primary/90 transition-colors shadow-lg hover:shadow-primary/25"
+                          className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-xl font-semibold hover:bg-primary/90 transition-all duration-300 shadow-lg hover:shadow-primary/25"
                         >
                           <ExternalLink className="w-4 h-4" />
-                          Verify Certificate
+                          View Certificate
                         </motion.a>
-                      </div>
+                      </div> */}
                     </div>
                   </div>
                 </motion.div>
@@ -234,13 +282,15 @@ const CertificationsSection = () => {
               {/* Navigation Arrows */}
               <button
                 onClick={prevSlide}
-                className="absolute left-4 top-1/2 transform -translate-y-1/2 p-3 bg-card/80 backdrop-blur-sm border border-border/50 rounded-full hover:bg-card transition-colors shadow-lg z-10"
+                className="absolute left-4 top-1/2 transform -translate-y-1/2 p-3 bg-card/90 backdrop-blur-sm border border-border/50 rounded-full hover:bg-card cursor-pointer transition-all duration-300 shadow-lg z-10 hover:scale-110"
+                aria-label="Previous certificate"
               >
                 <ChevronLeft className="w-5 h-5 text-foreground" />
               </button>
               <button
                 onClick={nextSlide}
-                className="absolute right-4 top-1/2 transform -translate-y-1/2 p-3 bg-card/80 backdrop-blur-sm border border-border/50 rounded-full hover:bg-card transition-colors shadow-lg z-10"
+                className="absolute right-4 top-1/2 transform -translate-y-1/2 p-3 bg-card/90 backdrop-blur-sm border border-border/50 rounded-full hover:bg-card cursor-pointer transition-all duration-300 shadow-lg z-10 hover:scale-110"
+                aria-label="Next certificate"
               >
                 <ChevronRight className="w-5 h-5 text-foreground" />
               </button>
@@ -250,23 +300,33 @@ const CertificationsSection = () => {
             <div className="flex items-center justify-center gap-6 mt-8">
               {/* Slide Indicators */}
               <div className="flex gap-3">
-                {certifications.map((_, index) => (
+                {certifications.map((cert, index) => (
                   <button
-                    key={index}
+                    key={cert.id}
                     onClick={() => goToSlide(index)}
-                    className={`w-3 h-3 rounded-full transition-all duration-300 ${
-                      index === currentSlide 
-                        ? 'bg-primary scale-125' 
-                        : 'bg-muted-foreground/30 hover:bg-muted-foreground/50'
+                    className={`group relative transition-all duration-300 ${
+                      index === currentSlide ? 'scale-110' : 'hover:scale-105'
                     }`}
-                  />
+                    aria-label={`View ${cert.title}`}
+                  >
+                    <div className={`w-4 h-4 rounded-full transition-all duration-300 ${
+                      index === currentSlide 
+                        ? 'bg-primary shadow-lg shadow-primary/25' 
+                        : 'bg-muted-foreground/30 hover:bg-muted-foreground/50'
+                    }`} />
+                    {/* Tooltip */}
+                    <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 bg-card border border-border rounded-lg px-2 py-1 text-xs font-medium text-foreground opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap z-10">
+                      {cert.title}
+                    </div>
+                  </button>
                 ))}
               </div>
 
               {/* Auto-play Toggle */}
               <button
                 onClick={() => setIsAutoPlaying(!isAutoPlaying)}
-                className="p-2 bg-card/80 backdrop-blur-sm border border-border/50 rounded-full hover:bg-card transition-colors"
+                className="p-2 bg-card/80 backdrop-blur-sm border border-border/50 rounded-full hover:bg-card transition-all duration-300 hover:scale-110"
+                aria-label={isAutoPlaying ? "Pause auto-play" : "Resume auto-play"}
               >
                 {isAutoPlaying ? (
                   <Pause className="w-4 h-4 text-foreground" />
@@ -277,13 +337,20 @@ const CertificationsSection = () => {
             </div>
 
             {/* Progress Bar */}
-            <div className="mt-4 h-1 bg-muted rounded-full overflow-hidden">
+            <div className="mt-6 h-1 bg-muted rounded-full overflow-hidden">
               <motion.div
-                className="h-full bg-primary"
+                className="h-full bg-gradient-to-r from-primary to-accent"
                 initial={{ width: "0%" }}
                 animate={{ width: `${((currentSlide + 1) / certifications.length) * 100}%` }}
-                transition={{ duration: 0.3 }}
+                transition={{ duration: 0.5, ease: "easeInOut" }}
               />
+            </div>
+
+            {/* Certificate Counter */}
+            <div className="text-center mt-4">
+              <span className="text-sm text-muted-foreground font-mono">
+                {currentSlide + 1} / {certifications.length}
+              </span>
             </div>
           </motion.div>
         </motion.div>

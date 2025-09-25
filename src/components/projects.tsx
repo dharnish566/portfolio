@@ -133,7 +133,7 @@ const ProjectsSection = () => {
               Featured Projects
             </motion.div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
-              My <span className="text-primary bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">Portfolio</span>
+              Featured <span className="text-primary bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">Projects</span>
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
               Showcase of recent projects demonstrating technical skills and creative problem-solving

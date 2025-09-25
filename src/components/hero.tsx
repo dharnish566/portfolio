@@ -16,7 +16,7 @@ const HeroSection = () => {
   }, [])
 
   // Get resume link from environment variable or fallback
-  const resumeLink = process.env.NEXT_PUBLIC_RESUME_DRIVE_LINK || "https://drive.google.com/file/d/1UfEaw-Vf4LLmN3NM60JHm-0aQZ_p5SEp/view?usp=sharing";
+  const resumeLink = process.env.NEXT_PUBLIC_RESUME_DRIVE_LINK || "https://drive.google.com/file/d/1JENCM-tQ6mBV70w5E5YD53M9k4PfJMaT/view?usp=drive_link";
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -134,7 +134,7 @@ const HeroSection = () => {
                 <div className="w-2 h-2 bg-primary rounded-full animate-pulse" />
                 <span className="text-primary font-medium">PORTFOLIO 2025</span>
                 <span className="text-muted-foreground">•</span>
-                <span className="text-foreground">DEVELOPER</span>
+                <span className="text-foreground">THAYANITHI</span>
               </div>
             </motion.div>
 

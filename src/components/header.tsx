@@ -2,25 +2,21 @@
 
 import React, { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Moon, Sun, Menu, X, User, Briefcase, FolderOpen, GraduationCap, MessageCircle, Sparkles } from 'lucide-react'
+import { Moon, Sun, Menu, X, User, Briefcase, FolderOpen, GraduationCap, MessageCircle } from 'lucide-react'
+import { useThemeStore } from '@/store/theme'; // ✅ import zustand store
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
-  const [theme, setTheme] = useState('dark')
+
+  // ✅ theme comes from zustand
+  const { theme, toggleTheme } = useThemeStore()
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 50)
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
-
-  // Simple theme toggle (you can replace with next-themes if needed)
-  const toggleTheme = () => {
-    const newTheme = theme === 'dark' ? 'light' : 'dark'
-    setTheme(newTheme)
-    document.documentElement.classList.toggle('dark', newTheme === 'dark')
-  }
 
   const navItems = [
     { name: 'About', href: '#about', icon: User },
@@ -43,23 +39,15 @@ const Header = () => {
     visible: { 
       y: 0, 
       opacity: 1,
-      transition: { 
-        duration: 0.6, 
-        ease: "easeOut" 
-      }
+      transition: { duration: 0.6, ease: "easeOut" }
     }
   }
 
   const logoVariants = {
     hidden: { scale: 0, rotate: -180 },
     visible: { 
-      scale: 1, 
-      rotate: 0,
-      transition: { 
-        duration: 0.8, 
-        ease: "easeOut",
-        delay: 0.2
-      }
+      scale: 1, rotate: 0,
+      transition: { duration: 0.8, ease: "easeOut", delay: 0.2 }
     }
   }
 
@@ -68,31 +56,13 @@ const Header = () => {
     visible: (i) => ({
       opacity: 1,
       y: 0,
-      transition: {
-        delay: 0.4 + i * 0.1,
-        duration: 0.5,
-        ease: "easeOut"
-      }
+      transition: { delay: 0.4 + i * 0.1, duration: 0.5, ease: "easeOut" }
     })
   }
 
   const mobileMenuVariants = {
-    hidden: { 
-      opacity: 0, 
-      height: 0,
-      transition: {
-        duration: 0.3,
-        ease: "easeInOut"
-      }
-    },
-    visible: { 
-      opacity: 1, 
-      height: 'auto',
-      transition: {
-        duration: 0.3,
-        ease: "easeInOut"
-      }
-    }
+    hidden: { opacity: 0, height: 0, transition: { duration: 0.3, ease: "easeInOut" } },
+    visible: { opacity: 1, height: 'auto', transition: { duration: 0.3, ease: "easeInOut" } }
   }
 
   return (
@@ -108,6 +78,7 @@ const Header = () => {
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 lg:h-20">
+          
           {/* Logo */}
           <motion.div
             variants={logoVariants}
@@ -118,14 +89,9 @@ const Header = () => {
             <div className="flex items-center space-x-2">
               <div className="relative">
                 <div className="w-10 h-10 rounded-xl flex items-center justify-center">
-                  {/* <Sparkles className="w-5 h-5 text-white" /> */}
-                  <img src={theme=='dark' ? '/logowhite.png' : '/logo.png'} alt='logo' />
+                  <img src={theme === 'dark' ? '/logowhite.png' : '/logo.png'} alt="logo" />
                 </div>
-                {/* <div className="absolute inset-0 bg-gradient-to-br from-primary to-accent rounded-xl blur opacity-30 group-hover:opacity-50 transition-opacity duration-300" /> */}
               </div>
-              {/* <span className="text-xl lg:text-2xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-                Thayanithi
-              </span> */}
             </div>
           </motion.div>
 
@@ -217,11 +183,7 @@ const Header = () => {
                   <motion.button
                     key={item.name}
                     initial={{ opacity: 0, x: -20 }}
-                    animate={{ 
-                      opacity: 1, 
-                      x: 0,
-                      transition: { delay: index * 0.1 }
-                    }}
+                    animate={{ opacity: 1, x: 0, transition: { delay: index * 0.1 } }}
                     onClick={() => scrollToSection(item.href)}
                     className="w-full group flex items-center space-x-3 text-left text-foreground hover:text-primary hover:bg-accent/10 transition-all duration-300 p-3 rounded-xl"
                   >

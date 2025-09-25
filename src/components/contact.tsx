@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react'
 import { motion } from 'framer-motion'
+import emailjs from '@emailjs/browser'
 import {
   Mail,
   MapPin,
@@ -11,41 +12,127 @@ import {
   Twitter,
   Send,
   MessageCircle,
-  ExternalLink
+  ExternalLink,
+  CheckCircle,
+  AlertCircle
 } from 'lucide-react'
 
-const ContactSection = () => {
-  const [formData, setFormData] = useState({
+interface FormData {
+  name: string
+  email: string
+  subject: string
+  message: string
+}
+
+type SubmitStatus = 'idle' | 'success' | 'error'
+
+interface ContactInfo {
+  icon: React.ElementType
+  label: string
+  value: string
+  href: string
+}
+
+interface SocialLink {
+  icon: React.ElementType
+  label: string
+  href: string
+  color: string
+}
+
+const ContactSection: React.FC = () => {
+  const [formData, setFormData] = useState<FormData>({
     name: '',
     email: '',
     subject: '',
     message: ''
   })
-  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false)
+  const [submitStatus, setSubmitStatus] = useState<SubmitStatus>('idle')
+  const [statusMessage, setStatusMessage] = useState<string>('')
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     setIsSubmitting(true)
+    setSubmitStatus('idle')
+    setStatusMessage('')
 
-    // Simulate form submission
-    await new Promise(resolve => setTimeout(resolve, 2000))
+    try {
+      // EmailJS configuration from environment variables
+      const serviceID = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID
+      const templateID = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID
+      const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY
 
-    // Reset form
-    setFormData({ name: '', email: '', subject: '', message: '' })
-    setIsSubmitting(false)
+      // Validate environment variables
+      if (!serviceID || !templateID || !publicKey) {
+        throw new Error('EmailJS configuration missing. Please check your environment variables.')
+      }
 
-    // Show success message (you can implement proper feedback)
-    alert('Message sent successfully!')
+      // Initialize EmailJS with public key
+      emailjs.init(publicKey)
+
+      // Template parameters that will be sent to EmailJS template
+      const templateParams = {
+        from_name: formData.name,
+        from_email: formData.email,
+        subject: formData.subject,
+        message: formData.message,
+        to_name: 'Thayanithi',
+        reply_to: formData.email,
+        timestamp: new Date().toLocaleString('en-US', {
+          weekday: 'long',
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+          timeZoneName: 'short'
+        })
+      }
+
+      // Send email using EmailJS
+      const result = await emailjs.send(serviceID, templateID, templateParams)
+
+      if (result.status === 200) {
+        setSubmitStatus('success')
+        setStatusMessage('Message sent successfully! I\'ll get back to you soon.')
+        // Reset form on success
+        setFormData({ name: '', email: '', subject: '', message: '' })
+      } else {
+        throw new Error('Email service returned an error')
+      }
+    } catch (error) {
+      console.error('EmailJS Error:', error)
+      setSubmitStatus('error')
+      
+      if (error instanceof Error) {
+        setStatusMessage(error.message.includes('configuration') 
+          ? 'Email configuration error. Please try again later or contact me directly.'
+          : 'Failed to send message. Please try again or contact me directly.'
+        )
+      } else {
+        setStatusMessage('An unexpected error occurred. Please try again or contact me directly.')
+      }
+    } finally {
+      setIsSubmitting(false)
+      
+      // Clear status message after 5 seconds
+      setTimeout(() => {
+        setSubmitStatus('idle')
+        setStatusMessage('')
+      }, 5000)
+    }
   }
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target
     setFormData(prev => ({
       ...prev,
-      [e.target.name]: e.target.value
+      [name]: value
     }))
   }
 
-  const contactInfo = [
+  const contactInfo: ContactInfo[] = [
     {
       icon: Mail,
       label: "Email",
@@ -56,7 +143,6 @@ const ContactSection = () => {
       icon: MapPin,
       label: "Location",
       value: "Namakkal, Tamil Nadu, India",
-      // Google Maps link
       href: "https://www.google.com/maps/search/?api=1&query=Namakkal,+Tamil+Nadu,+India"
     },
     {
@@ -65,9 +151,9 @@ const ContactSection = () => {
       value: "+91 90253 91287",
       href: "tel:+919025391287"
     }
-  ];
+  ]
 
-  const socialLinks = [
+  const socialLinks: SocialLink[] = [
     {
       icon: Github,
       label: "GitHub",
@@ -144,11 +230,33 @@ const ContactSection = () => {
             </p>
           </motion.div>
 
-          <div className="flex max-md:flex-col items-center justify-center gap-12 w-full ">
+          <div className="flex max-md:flex-col items-center justify-center gap-12 w-full">
             {/* Contact Form */}
             <motion.div variants={itemVariants}>
               <div className="bg-card border border-border rounded-2xl p-8 shadow-lg">
-                <h3 className="text-2xl font-bold mb-6 ">Send me a message</h3>
+                <h3 className="text-2xl font-bold mb-6">Send me a message</h3>
+                
+                {/* Status Messages */}
+                {submitStatus !== 'idle' && statusMessage && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    className={`mb-6 p-4 rounded-lg flex items-center gap-3 ${
+                      submitStatus === 'success' 
+                        ? 'bg-green-50 dark:bg-green-950 text-green-700 dark:text-green-300 border border-green-200 dark:border-green-800' 
+                        : 'bg-red-50 dark:bg-red-950 text-red-700 dark:text-red-300 border border-red-200 dark:border-red-800'
+                    }`}
+                  >
+                    {submitStatus === 'success' ? (
+                      <CheckCircle className="w-5 h-5 flex-shrink-0" />
+                    ) : (
+                      <AlertCircle className="w-5 h-5 flex-shrink-0" />
+                    )}
+                    <span className="text-sm font-medium">{statusMessage}</span>
+                  </motion.div>
+                )}
+
                 <form onSubmit={handleSubmit} className="space-y-6">
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div>
@@ -162,7 +270,8 @@ const ContactSection = () => {
                         value={formData.name}
                         onChange={handleChange}
                         required
-                        className="w-full px-4 py-3 bg-background border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200"
+                        disabled={isSubmitting}
+                        className="w-full px-4 py-3 focus:outline-none bg-background border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
                         placeholder="Your name"
                       />
                     </div>
@@ -177,7 +286,8 @@ const ContactSection = () => {
                         value={formData.email}
                         onChange={handleChange}
                         required
-                        className="w-full px-4 py-3 bg-background border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200"
+                        disabled={isSubmitting}
+                        className="w-full px-4 py-3 focus:outline-none bg-background border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
                         placeholder="your.email@example.com"
                       />
                     </div>
@@ -194,7 +304,8 @@ const ContactSection = () => {
                       value={formData.subject}
                       onChange={handleChange}
                       required
-                      className="w-full px-4 py-3 bg-background border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200"
+                      disabled={isSubmitting}
+                      className="w-full px-4 py-3 focus:outline-none bg-background border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
                       placeholder="Project discussion"
                     />
                   </div>
@@ -209,8 +320,9 @@ const ContactSection = () => {
                       value={formData.message}
                       onChange={handleChange}
                       required
+                      disabled={isSubmitting}
                       rows={6}
-                      className="w-full px-4 py-3 bg-background border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200 resize-none"
+                      className="w-full px-4 py-3 focus:outline-none bg-background border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200 resize-none disabled:opacity-50 disabled:cursor-not-allowed"
                       placeholder="Tell me about your project..."
                     />
                   </div>
@@ -218,20 +330,20 @@ const ContactSection = () => {
                   <motion.button
                     type="submit"
                     disabled={isSubmitting}
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                    className="w-full bg-primary text-primary-foreground py-3 px-6 rounded-lg font-semibold hover:bg-primary/90 transition-all duration-200 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                    whileHover={{ scale: isSubmitting ? 1 : 1.02 }}
+                    whileTap={{ scale: isSubmitting ? 1 : 0.98 }}
+                    className="w-full bg-primary text-primary-foreground py-3 px-6 rounded-lg font-semibold hover:bg-primary/90 transition-all duration-200 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-primary"
                   >
                     {isSubmitting ? (
                       <>
                         <div className="w-5 h-5 border-2 border-primary-foreground/30 border-t-primary-foreground rounded-full animate-spin" />
-                        Sending...
+                        <span className="text-white">Sending...</span>
                       </>
                     ) : (
-                      <p className='text-white flex items-center gap-2'>
-                        Send Message
-                        <Send className="w-5 h-5" />
-                      </p>
+                      <>
+                        <span className="text-white">Send Message</span>
+                        <Send className="w-5 h-5 text-white" />
+                      </>
                     )}
                   </motion.button>
                 </form>
@@ -240,7 +352,6 @@ const ContactSection = () => {
 
             {/* Contact Information */}
             <motion.div variants={itemVariants} className="space-y-8 h-full flex items-center">
-              {/* Contact Details */}
               <div className="bg-card border border-border rounded-2xl p-8 shadow-lg">
                 <h3 className="text-2xl font-bold mb-6">Contact Information</h3>
                 <div className="space-y-4">
@@ -248,9 +359,10 @@ const ContactSection = () => {
                     <motion.a
                       key={info.label}
                       href={info.href}
+                      target={info.href.startsWith('http') ? '_blank' : undefined}
+                      rel={info.href.startsWith('http') ? 'noopener noreferrer' : undefined}
                       whileHover={{ scale: 1.02, x: 5 }}
-                      className={`flex items-center gap-4 p-4 rounded-lg hover:bg-accent/20 transition-all duration-200 ${info.href === '#' ? 'cursor-default' : 'cursor-pointer'
-                        }`}
+                      className="flex items-center gap-4 p-4 rounded-lg hover:bg-accent/20 transition-all duration-200 cursor-pointer"
                     >
                       <div className="p-3 bg-primary/10 rounded-lg">
                         <info.icon className="w-5 h-5 text-primary" />
@@ -259,15 +371,15 @@ const ContactSection = () => {
                         <div className="text-sm text-muted-foreground">{info.label}</div>
                         <div className="font-medium">{info.value}</div>
                       </div>
+                      {info.href.startsWith('http') && (
+                        <ExternalLink className="w-4 h-4 text-muted-foreground ml-auto" />
+                      )}
                     </motion.a>
                   ))}
                 </div>
               </div>
-
             </motion.div>
           </div>
-
-
         </motion.div>
       </div>
     </section>
