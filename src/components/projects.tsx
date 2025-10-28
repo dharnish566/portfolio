@@ -6,12 +6,13 @@ import { FolderOpen, ExternalLink, Github, Monitor } from 'lucide-react'
 import Eqrev from '../assets/projects/eqrev.png';
 import CNC from '../assets/projects/cnc.png';
 import Bitlinks from '../assets/projects/bitlinks.png';
+import Devrank from '../assets/projects/devrank.png';
 
 const ProjectsSection = () => {
   const projects = [
     {
       id: 1,
-      title: "EQ-REV",
+      title: "EQ REV",
       subtitle: "Quick Commerce Analytics",
       description: "EQREV specialize in scaling brands across Quick Commerce, we are not a traditional performance Marketing agency, EQREV are the strategic partner in your Quick Commerce growth.",
       technologies: ["React.js", "Chart.js", "Recharts", "Tailwind CSS", "Hero UI", "Zustand Store"],
@@ -41,6 +42,18 @@ const ProjectsSection = () => {
       githubLink: "",
       image: Bitlinks,
       position: "left"
+    },
+    
+    {
+      id: 4,
+      title: "Dev Rank",
+      subtitle: "Developer Ranking Platform",
+      description: "Connection of Users with GitHub, LeetCode, and coding profiles to showcase their skills. To Get ranked in our developer community and the top recruiters discover the modern talents.",
+      technologies: ["Next.js", "Framer Motion", "Tailwind CSS", "TypeScript", "Vercel"],
+      liveLink: "https://dev-rank.vercel.app/",
+      githubLink: "",
+      image: Devrank,
+      position: "right"
     },
     // {
     //   id: 4,
