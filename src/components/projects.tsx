@@ -49,7 +49,7 @@ const ProjectsSection = () => {
       title: "Dev Rank",
       subtitle: "Developer Ranking Platform",
       description: "Connection of Users with GitHub, LeetCode, and coding profiles to showcase their skills. To Get ranked in our developer community and the top recruiters discover the modern talents.",
-      technologies: ["Next.js", "Framer Motion", "Tailwind CSS", "TypeScript", "Vercel"],
+      technologies: ["Next.js", "Rapid API", "Data Scraping", "Tailwind CSS", "TypeScript", "Vercel"],
       liveLink: "https://dev-rank.vercel.app/",
       githubLink: "",
       image: Devrank,
