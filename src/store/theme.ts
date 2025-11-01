@@ -2,7 +2,6 @@
 import { create } from 'zustand'
 
 export const useThemeStore = create((set) => {
-  // Always default to dark if nothing stored
   let storedTheme = 'dark'
   if (typeof window !== 'undefined') {
     storedTheme = localStorage.getItem('theme') || 'dark'
