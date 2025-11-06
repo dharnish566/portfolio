@@ -13,7 +13,6 @@ const ExperienceSection = () => {
   const [activeTab, setActiveTab] = useState(0)
   const { theme, toggleTheme } = useThemeStore()
 
-  // Mock image URLs - replace with your actual imported assets
   const experiences = [
   {
     id: 0,

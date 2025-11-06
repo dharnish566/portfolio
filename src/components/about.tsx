@@ -147,7 +147,6 @@ const AboutSection = () => {
                 </motion.div>
               </div>
 
-              {/* CTA Button */}
               <motion.div className="pt-4">
                 <motion.button
                   whileHover={{ scale: 1.05, y: -2 }}
