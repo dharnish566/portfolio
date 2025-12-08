@@ -191,7 +191,7 @@ const Footer = () => {
           transition={{ delay: 1.8, duration: 0.6, type: "spring", stiffness: 200 }}
           className="absolute cursor-pointer bottom-10 right-10 z-50 p-2 bg-primary text-primary-foreground rounded-full shadow-2xl hover:shadow-primary/25 transition-all duration-300 backdrop-blur-sm border border-primary/20"
         >
-          <ArrowUp className="w-7 h-7" />
+          <ArrowUp className="w-7 h-7 text-white" />
         </motion.button>
       </footer>
 

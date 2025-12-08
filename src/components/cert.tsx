@@ -131,7 +131,7 @@ const CertificationsSection = () => {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.3 }}
-          className="max-w-6xl mx-auto"
+          className="w-full px-[6%]"
         >
           {/* Section Header */}
           <motion.div variants={itemVariants} className="text-center mb-16">
@@ -172,7 +172,7 @@ const CertificationsSection = () => {
                     {/* Certificate Image Display */}
                     <div className="relative bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-800 dark:to-slate-900 flex items-center justify-center">
                       {/* Certificate Image */}
-                      <div className="w-full  h-full bg-background rounded-xl shadow-2xl overflow-hidden border border-border/20 relative group">
+                      <div className="w-full h-full bg-background rounded-xl shadow-2xl overflow-hidden border border-border/20 relative group">
                         <img
                           src={certifications[currentSlide].image.src || certifications[currentSlide].image}
                           alt={`${certifications[currentSlide].title} Certificate`}
@@ -337,7 +337,7 @@ const CertificationsSection = () => {
             </div>
 
             {/* Progress Bar */}
-            <div className="mt-6 h-1 bg-muted rounded-full overflow-hidden">
+            {/* <div className="mt-6 h-1 bg-muted rounded-full overflow-hidden">
               <motion.div
                 className="h-full bg-gradient-to-r from-primary to-accent"
                 initial={{ width: "0%" }}
@@ -346,12 +346,11 @@ const CertificationsSection = () => {
               />
             </div>
 
-            {/* Certificate Counter */}
             <div className="text-center mt-4">
               <span className="text-sm text-muted-foreground font-mono">
                 {currentSlide + 1} / {certifications.length}
               </span>
-            </div>
+            </div> */}
           </motion.div>
         </motion.div>
       </div>

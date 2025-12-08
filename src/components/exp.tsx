@@ -151,10 +151,10 @@ const ExperienceSection = () => {
                     </div>
                     
                     {/* Company name */}
-                    <div className={`px-4 py-3 font-mono text-md cursor-pointer hover:bg-primary/10 rounded-r-lg transition-colors duration-300 ${
+                    <div className={`w-[7rem] flex items-center justify-center font-poppins py-3 font-mono text-md cursor-pointer  rounded-r-xl transition-colors duration-300 ${
                       activeTab === index
-                        ? 'text-primary font-semibold'
-                        : 'text-muted-foreground group-hover:text-foreground'
+                        ? 'text-white font-semibold bg-primary'
+                        : 'text-muted-foreground group-hover:text-foreground hover:bg-primary/10'
                     }`}>
                       {exp.company}
                     </div>
