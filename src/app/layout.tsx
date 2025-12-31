@@ -40,8 +40,8 @@ export default function RootLayout({
       >
         <ThemeProvider
           attribute="class"
-          defaultTheme="dark"   // 👈 force dark as the default
-          enableSystem={false}  // 👈 ignore system preference
+          defaultTheme="dark"
+          enableSystem={false}
           disableTransitionOnChange
         >
           {children}
