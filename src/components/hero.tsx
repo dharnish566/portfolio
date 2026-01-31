@@ -154,7 +154,7 @@ const HeroSection = () => {
                       <span className="text-primary bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">STACK</span>
                     </span>
                   </div>
-                  <span className="block text-foreground ml-20">ENGINEER</span>
+                  <span className="block text-foreground ml-20">DEVELOPER</span>
                 </h1>
               </motion.div>
 
