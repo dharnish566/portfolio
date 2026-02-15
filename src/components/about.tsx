@@ -53,7 +53,7 @@ const AboutSection = () => {
         >
           {/* Section Header */}
           <motion.div variants={itemVariants} className="text-center mb-16">
-            <motion.div 
+            <motion.div
               className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-semibold mb-6"
               whileHover={{ scale: 1.05 }}
             >
@@ -67,24 +67,39 @@ const AboutSection = () => {
 
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             {/* Left Side - Image */}
-            <motion.div 
-              variants={imageVariants} 
+            <motion.div
+              variants={imageVariants}
+              whileHover={{
+                scale: 1.05,
+                y: -8,
+              }}
+              transition={{
+                type: "spring",
+                stiffness: 180,
+                damping: 12,
+              }}
               className="relative mx-auto lg:mx-0"
             >
+
               <div className="relative w-80 h-80 lg:w-96 lg:h-96 mx-auto">
                 {/* Background decoration */}
                 <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-accent/20 rounded-3xl rotate-6"></div>
                 <div className="absolute inset-0 bg-gradient-to-br from-accent/20 to-secondary/20 rounded-3xl -rotate-6"></div>
-                
+
                 {/* Main image container */}
                 <div className="relative w-full h-full bg-card/80 backdrop-blur-sm border border-border/50 rounded-3xl overflow-hidden shadow-2xl">
                   {/* Placeholder for your image */}
                   <div className="w-full h-full bg-gradient-to-br from-muted/20 to-muted/40 flex items-center justify-center">
-                    <div className="text-center text-muted-foreground">
-                      <img src={Me.src} alt='me' />
-                    </div>
+                    <motion.div
+                      whileHover={{ scale: 1.08 }}
+                      transition={{ duration: 0.4 }}
+                      className="w-full h-full cursor-pointer"
+                    >
+                      <img src="/MeBlackSuit.png" alt="me" />
+                    </motion.div>
+
                   </div>
-                  
+
                   {/* Uncomment and replace with your actual image */}
                   {/* 
                   <img 
@@ -103,15 +118,15 @@ const AboutSection = () => {
                 <h3 className="text-2xl lg:text-3xl font-bold text-foreground">
                   Full Stack Developer
                 </h3>
-                
+
                 <div className="space-y-4 text-muted-foreground leading-relaxed">
                   <p className="text-lg">
-                    Passionate about creating modern web applications with clean, efficient code. 
+                    Passionate about creating modern web applications with clean, efficient code.
                     I specialize in React, TypeScript, and Node.js to build scalable solutions.
                   </p>
-                  
+
                   <p>
-                    With a strong foundation in both frontend and backend development, 
+                    With a strong foundation in both frontend and backend development,
                     I enjoy solving complex problems and bringing innovative ideas to life through technology.
                   </p>
                 </div>
@@ -119,7 +134,7 @@ const AboutSection = () => {
 
               {/* Contact Info */}
               <div className="space-y-4">
-                <motion.div 
+                <motion.div
                   className="flex items-center gap-3 text-muted-foreground"
                   whileHover={{ x: 5 }}
                   transition={{ type: "spring", stiffness: 300 }}
@@ -130,7 +145,7 @@ const AboutSection = () => {
                   <span>Namakkal, Tamil Nadu, India</span>
                 </motion.div>
 
-                <motion.div 
+                <motion.div
                   className="flex items-center gap-3"
                   whileHover={{ x: 5 }}
                   transition={{ type: "spring", stiffness: 300 }}
@@ -138,7 +153,7 @@ const AboutSection = () => {
                   <div className="p-2 bg-primary/10 rounded-lg">
                     <Mail className="w-4 h-4 text-primary" />
                   </div>
-                  <a 
+                  <a
                     href="mailto:thayanithi2006s@gmail.com"
                     className="text-primary hover:text-primary/80 transition-colors duration-300 font-medium"
                   >
