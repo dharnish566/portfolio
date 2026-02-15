@@ -17,11 +17,11 @@ const ExperienceSection = () => {
   {
     id: 0,
     company: "EQREV",
-    position: "Full Stack - Product & Platform Development",
-    duration: "Jan 2025 – Present",
+    position: "Software Developer - Product & Platform Development",
+    duration: "Jan 2025 – Dec 2025",
     location: "Hybrid",
     website: "https://eqrev.com",
-    logo: theme === 'light' ? EqrevDark : EqrevLight, // Replace with actual Eqrev logo
+    logo: theme === 'light' ? EqrevDark : EqrevLight,
     mode: "Hybrid",
     about:
       "Engineered a SaaS platform providing brands on Zepto, Blinkit, and Instamart with pin code-level insights into stock availability, product visibility, and rankings across 1,000+ stores in India.",
@@ -52,7 +52,7 @@ const ExperienceSection = () => {
     id: 2,
     company: "Thinkuni",
     position: "Frontend Engineer",
-    duration: "Sept 2025 – Present",
+    duration: "Sept 2025 – Jan 2026",
     location: "Remote",
     website: "https://thinkuni.in",
     logo: Thinkuni, // Replace with actual Thinkuni logo
