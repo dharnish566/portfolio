@@ -36,8 +36,8 @@ const Header = () => {
 
   const headerVariants = {
     hidden: { y: -100, opacity: 0 },
-    visible: { 
-      y: 0, 
+    visible: {
+      y: 0,
       opacity: 1,
       transition: { duration: 0.6, ease: "easeOut" }
     }
@@ -45,7 +45,7 @@ const Header = () => {
 
   const logoVariants = {
     hidden: { scale: 0, rotate: -180 },
-    visible: { 
+    visible: {
       scale: 1, rotate: 0,
       transition: { duration: 0.8, ease: "easeOut", delay: 0.2 }
     }
@@ -70,15 +70,14 @@ const Header = () => {
       variants={headerVariants}
       initial="hidden"
       animate="visible"
-      className={`fixed top-0 w-full z-50 transition-all duration-500 ${
-        isScrolled 
-          ? 'bg-background/80 backdrop-blur-xl shadow-lg border-b border-border/50' 
+      className={`fixed top-0 w-full z-50 transition-all duration-500 ${isScrolled
+          ? 'bg-background/80 backdrop-blur-xl shadow-lg border-b border-border/50'
           : 'bg-transparent'
-      }`}
+        }`}
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 lg:h-20">
-          
+
           {/* Logo */}
           <motion.div
             variants={logoVariants}
@@ -88,7 +87,15 @@ const Header = () => {
           >
             <div className="flex items-center space-x-2">
               <div className="relative">
-                <div className="w-18 h-18 mt-5 ml-5 rounded-xl flex items-center justify-center">
+                <div
+                  className={`
+    transition-all duration-300 ease-in-out
+    ${isScrolled
+                      ? "w-16 h-16 rounded-xl flex items-center justify-center"
+                      : "w-20 h-20 mt-5 ml-5 rounded-xl flex items-center justify-center"
+                    }
+  `}
+                >
                   <img src={theme === 'dark' ? '/T_Image_White.png' : '/T_Image_Black.png'} alt="logo" />
                 </div>
               </div>
