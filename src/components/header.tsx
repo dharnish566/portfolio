@@ -88,8 +88,8 @@ const Header = () => {
           >
             <div className="flex items-center space-x-2">
               <div className="relative">
-                <div className="w-10 h-10 rounded-xl flex items-center justify-center">
-                  <img src={theme === 'dark' ? '/logowhite.png' : '/logo.png'} alt="logo" />
+                <div className="w-18 h-18 mt-5 ml-5 rounded-xl flex items-center justify-center">
+                  <img src={theme === 'dark' ? '/T_Image_White.png' : '/T_Image_Black.png'} alt="logo" />
                 </div>
               </div>
             </div>
