@@ -54,14 +54,14 @@ const HeroSection = () => {
   }
 
   const leftStats = [
-    { value: "1+", label: "YEARS EXPERIENCE", icon: Calendar },
+    { value: "1.5+", label: "YEARS EXPERIENCE", icon: Calendar },
     { value: "4+", label: "PROJECTS COMPLETED", icon: FolderOpen }
   ]
 
   const rightStats = [
     { value: "30K+", label: "LINES OF CODE", icon: Code2 },
     { value: "1.5K+", label: "COMMITS", icon: GitBranch },
-    { value: "200+", label: "DSA PROBLEMS", icon: Trophy }
+    { value: "300+", label: "DSA PROBLEMS", icon: Trophy }
   ]
 
   const scrollToContact = () => {
@@ -412,7 +412,7 @@ const HeroSection = () => {
                 <div className="text-xs text-muted-foreground">Projects</div>
               </div>
               <div className="bg-card/50 backdrop-blur-sm border border-border/50 rounded-xl p-4 text-center">
-                <div className="text-2xl font-black text-primary mb-1">200+</div>
+                <div className="text-2xl font-black text-primary mb-1">300+</div>
                 <div className="text-xs text-muted-foreground">DSA Solved</div>
               </div>
             </motion.div>
