@@ -86,7 +86,7 @@ const EducationSection: React.FC = () => {
   }
 
   return (
-    <section id="education" className="py-20 scroll-section bg-background">
+    <section id="education" className="max-md:py-10 md:py-20 scroll-section bg-background">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           variants={containerVariants}

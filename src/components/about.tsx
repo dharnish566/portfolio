@@ -133,7 +133,7 @@ const AboutSection = () => {
               </div>
 
               {/* Contact Info */}
-              <div className="space-y-4">
+              <div className="space-y-4 max-md:flex max-md:flex-col items-center ">
                 <motion.div
                   className="flex items-center gap-3 text-muted-foreground"
                   whileHover={{ x: 5 }}
@@ -162,7 +162,7 @@ const AboutSection = () => {
                 </motion.div>
               </div>
 
-              <motion.div className="pt-4">
+              <motion.div className="pt-4 max-md:flex max-md:flex-col items-center">
                 <motion.button
                   whileHover={{ scale: 1.05, y: -2 }}
                   whileTap={{ scale: 0.95 }}

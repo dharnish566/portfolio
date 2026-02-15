@@ -373,7 +373,7 @@ const HeroSection = () => {
               transition={{ delay: 0.4, duration: 0.8 }}
               className="mb-6"
             >
-              <h1 className="text-4xl sm:text-5xl font-black leading-tight tracking-tight">
+              <h1 className="text-6xl font-black leading-tight tracking-tight">
                 <span className="block text-foreground">FULL</span>
                 <span className="text-primary bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
                   STACK

@@ -17,7 +17,7 @@ export default function Home() {
       <AboutSection />
       <TechStackSection />
       <ExperienceSection />
-      <ProjectsSection />
+      {/* <ProjectsSection /> */}
       <CertificationsSection />
       <EducationSection />
       <ContactSection />

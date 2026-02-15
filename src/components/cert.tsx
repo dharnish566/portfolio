@@ -124,7 +124,7 @@ const CertificationsSection = () => {
   }
 
   return (
-    <section className="py-20 scroll-section bg-background">
+    <section className="max-md:py-10 md:py-20 scroll-section bg-background">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           variants={containerVariants}

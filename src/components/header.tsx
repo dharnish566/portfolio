@@ -91,8 +91,8 @@ const Header = () => {
                   className={`
     transition-all duration-300 ease-in-out
     ${isScrolled
-                      ? "w-16 h-16 rounded-xl flex items-center justify-center"
-                      : "w-20 h-20 mt-5 ml-5 rounded-xl flex items-center justify-center"
+                      ? " max-md:w-12 max-md:h-12 w-16 h-16 max-md:ml-5 rounded-xl flex items-center justify-center"
+                      : " max-md:w-12 max-md:h-12 w-20 h-20 mt-5 ml-5 rounded-xl flex items-center justify-center"
                     }
   `}
                 >

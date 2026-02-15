@@ -104,7 +104,7 @@ const ExperienceSection = () => {
   }
 
   return (
-    <section id="experience" className="py-20 bg-background">
+    <section id="experience" className="max-md:py-10 md:py-20 bg-background">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto">
           {/* Header */}

@@ -204,7 +204,7 @@ const ContactSection: React.FC = () => {
   }
 
   return (
-    <section id="contact" className="py-15 scroll-section">
+    <section id="contact" className="max-md:py-7 md:py-15 scroll-section">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           variants={containerVariants}
@@ -232,7 +232,7 @@ const ContactSection: React.FC = () => {
 
           <div className="flex max-md:flex-col items-center justify-center gap-12 w-full">
             {/* Contact Form */}
-            <motion.div variants={itemVariants}>
+            <motion.div variants={itemVariants} className='max-md:w-[93%]'>
               <div className="bg-card border border-border rounded-2xl p-8 shadow-lg">
                 <h3 className="text-2xl font-bold mb-6">Send me a message</h3>
                 
