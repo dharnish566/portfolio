@@ -163,7 +163,7 @@ const HeroSection = () => {
                 variants={itemVariants}
                 className="text-lg sm:text-xl md:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed"
               >
-                Specializing in modern React applications, full-stack development, and innovative user interfaces that bring ideas to life.
+                Specializing in modern applications, full-stack development, and innovative user interfaces that bring ideas to life.
               </motion.p>
 
               {/* Action Buttons */}
@@ -358,9 +358,9 @@ const HeroSection = () => {
               transition={{ delay: 0.2, duration: 0.6 }}
               className="mb-8"
             >
-              <div className="inline-flex items-center gap-2 bg-card/60 backdrop-blur-sm border border-border/50 rounded-full px-4 py-2 text-xs">
+              <div className="inline-flex max-md:mt-5 items-center gap-2 bg-card/60 backdrop-blur-sm border border-border/50 rounded-full px-4 py-2 text-xs">
                 <div className="w-2 h-2 bg-primary rounded-full animate-pulse" />
-                <span className="text-primary font-medium">THAYANITHI 2025</span>
+                <span className="text-primary font-medium">THAYANITHI 2026</span>
                 <span className="text-muted-foreground">•</span>
                 <span className="text-foreground">DEVELOPER</span>
               </div>
@@ -389,7 +389,7 @@ const HeroSection = () => {
               transition={{ delay: 0.6, duration: 0.6 }}
               className="text-base text-muted-foreground mb-8 max-w-sm leading-relaxed"
             >
-              Specializing in modern React applications and full-stack development
+              Specializing in modern applications and full-stack development
             </motion.p>
 
             {/* Mobile Stats */}

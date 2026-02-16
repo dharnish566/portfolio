@@ -42,7 +42,7 @@ const AboutSection = () => {
   }
 
   return (
-    <section id="about" className="py-15 scroll-section">
+    <section id="about" className="max-md:py-10 md:py-15 scroll-section">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           variants={containerVariants}
@@ -100,7 +100,6 @@ const AboutSection = () => {
 
                   </div>
 
-                  {/* Uncomment and replace with your actual image */}
                   {/* 
                   <img 
                     src="/path-to-your-image.jpg" 
@@ -112,7 +111,6 @@ const AboutSection = () => {
               </div>
             </motion.div>
 
-            {/* Right Side - Content */}
             <motion.div variants={itemVariants} className="space-y-8">
               <div className="space-y-6">
                 <h3 className="text-2xl lg:text-3xl font-bold text-foreground">
@@ -122,7 +120,7 @@ const AboutSection = () => {
                 <div className="space-y-4 text-muted-foreground leading-relaxed">
                   <p className="text-lg">
                     Passionate about creating modern web applications with clean, efficient code.
-                    I specialize in React, TypeScript, and Node.js to build scalable solutions.
+                    I specialize in Next Js, React, TypeScript, JavaScript, Express, and Node.js to build scalable solutions.
                   </p>
 
                   <p>
@@ -132,7 +130,6 @@ const AboutSection = () => {
                 </div>
               </div>
 
-              {/* Contact Info */}
               <div className="space-y-4 max-md:flex max-md:flex-col items-center ">
                 <motion.div
                   className="flex items-center gap-3 text-muted-foreground"
