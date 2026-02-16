@@ -8,6 +8,9 @@ import { Award, ChevronLeft, ChevronRight, ExternalLink, Calendar, Play, Pause, 
 import Crayond from '../assets/cert/crayon.jpg'
 import NaalaiyaKalam from '../assets/cert/naalaiyakalam.jpg'
 import Sakthi from '../assets/cert/sakthi.jpg'
+import JavaNptel from '../assets/cert/nptel_java.png'
+import CyberSecurity from '../assets/cert/cisco_cybersecurity.png'
+import OperatingSystem from '../assets/cert/cisco_operating_system.png'
 
 const CertificationsSection = () => {
   const [currentSlide, setCurrentSlide] = useState(0)
@@ -30,6 +33,21 @@ const CertificationsSection = () => {
       authority: "Makesh, Founder & Chief Executive Officer"
     },
     {
+      id: 4,
+      title: "Programming in Java - NPTEL",
+      issuer: "NPTEL (IIT Kharagpur)",
+      type: "Successful Completion Certificate",
+      issueDate: "December 2025",
+      duration: "12 Weeks Online Course",
+      description: "Successfully completed the Programming in Java course offered by NPTEL.",
+      skills: ["Java Programming", "Object-Oriented Programming", "Problem Solving"],
+      verifyLink: "https://drive.google.com/file/d/1tHdpUwtor0LuE-72HUxX5ygS3e9PdLpP/view?usp=drive_link",
+      certificateId: "NPTEL25CS11OS364600620",
+      image: JavaNptel,
+      color: "from-green-500 to-teal-600",
+      authority: "Prof. Haimanti Banerji - Coordinator NPTEL (IIT Kharagpur)"
+    },
+    {
       id: 2,
       title: "Sakthi Hackathon 1.0",
       issuer: "Dr. Mahalingam College of Engineering and Technology",
@@ -45,6 +63,36 @@ const CertificationsSection = () => {
       authority: "Dr. R. Sudhakar (Associate Dean) & Dr. P. Govindasamy (Principal)"
     },
     {
+      id: 5,
+      title: "Introduction to Cybersecurity - Cisco",
+      issuer: "Cisco Networking Academy",
+      type: "Successful Completion Certificate",
+      issueDate: "4th February 2026",
+      duration: "",
+      description: "Successfully completed the Introduction to Cybersecurity course offered by Cisco Networking Academy.",
+      skills: ["Cybersecurity Fundamentals", "Network Security", "Threat Detection"],
+      verifyLink: "https://drive.google.com/file/d/1PmtVWuhU5eeeBoJdVZ3uf4NR4Fw62i7E/view?usp=drive_link",
+      certificateId: "",
+      image: CyberSecurity,
+      color: "from-green-500 to-teal-600",
+      authority: "Lynn Bloomer - Director Cisco Networking Academy"
+    },
+    {
+      id: 6,
+      title: "Operating System Basics - Cisco",
+      issuer: "Cisco Networking Academy",
+      type: "Successful Completion Certificate",
+      issueDate: "14th February 2025",
+      duration: "",
+      description: "Successfully completed the Operating System Basics course offered by Cisco Networking Academy.",
+      skills: ["Operating Systems", "System Architecture", "Performance Optimization"],
+      verifyLink: "https://drive.google.com/file/d/1GDhPU0unR3oJLb7QuczWw60qNs4IrWoL/view?usp=drive_link",
+      certificateId: "",
+      image: OperatingSystem,
+      color: "from-green-500 to-teal-600",
+      authority: "Naveena S"
+    },
+    {
       id: 3,
       title: "Naalaiya Kalam'24",
       issuer: "Bannari Amman Institute of Technology",
@@ -58,7 +106,7 @@ const CertificationsSection = () => {
       image: NaalaiyaKalam,
       color: "from-green-500 to-teal-600",
       authority: "Ms Prasannakiruba G S & Dr Kalaiyarasi M (Co-ordinators)"
-    }
+    },
   ]
 
   // Auto-play functionality
@@ -135,7 +183,7 @@ const CertificationsSection = () => {
         >
           {/* Section Header */}
           <motion.div variants={itemVariants} className="text-center mb-16">
-            <motion.div 
+            <motion.div
               className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-semibold mb-6"
               whileHover={{ scale: 1.05 }}
             >
@@ -178,7 +226,7 @@ const CertificationsSection = () => {
                           alt={`${certifications[currentSlide].title} Certificate`}
                           className="w-full h-full object-fill rounded-xl p-1 transition-transform duration-300 group-hover:scale-105"
                         />
-                        
+
                         {/* Drive Link Overlay */}
                         <motion.a
                           href={certifications[currentSlide].verifyLink}
@@ -193,7 +241,7 @@ const CertificationsSection = () => {
                           </div>
                         </motion.a>
                       </div>
-                      
+
                       {/* Floating Certificate Type Badge */}
                       <div className="absolute top-6 left-6 bg-primary text-primary-foreground px-3 py-1 rounded-full text-sm font-medium shadow-lg">
                         Certifications
@@ -228,7 +276,7 @@ const CertificationsSection = () => {
                           </div>
                         </div>
                       </div>
-                        
+
                       {/* Description */}
                       <div className="space-y-3">
                         <p className="text-muted-foreground leading-relaxed">
@@ -304,16 +352,14 @@ const CertificationsSection = () => {
                   <button
                     key={cert.id}
                     onClick={() => goToSlide(index)}
-                    className={`group relative transition-all duration-300 ${
-                      index === currentSlide ? 'scale-110' : 'hover:scale-105'
-                    }`}
+                    className={`group relative transition-all duration-300 ${index === currentSlide ? 'scale-110' : 'hover:scale-105'
+                      }`}
                     aria-label={`View ${cert.title}`}
                   >
-                    <div className={`w-4 h-4 rounded-full transition-all duration-300 ${
-                      index === currentSlide 
-                        ? 'bg-primary shadow-lg shadow-primary/25' 
+                    <div className={`w-4 h-4 rounded-full transition-all duration-300 ${index === currentSlide
+                        ? 'bg-primary shadow-lg shadow-primary/25'
                         : 'bg-muted-foreground/30 hover:bg-muted-foreground/50'
-                    }`} />
+                      }`} />
                     {/* Tooltip */}
                     <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 bg-card border border-border rounded-lg px-2 py-1 text-xs font-medium text-foreground opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap z-10">
                       {cert.title}
