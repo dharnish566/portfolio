@@ -127,7 +127,7 @@ const ProjectsSection = () => {
   }
 
   return (
-    <section id="projects" className="py-15 scroll-section">
+    <section id="projects" className="max-md:py-10 md:py-15 scroll-section">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           variants={containerVariants}
@@ -154,7 +154,7 @@ const ProjectsSection = () => {
           </motion.div>
 
           {/* Projects */}
-          <div className="space-y-32">
+          <div className="max-md:space-y-17 md:space-y-32">
             {projects.map((project, index) => (
               <motion.div
                 key={project.id}
