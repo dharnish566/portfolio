@@ -30,7 +30,7 @@ const EducationSection: React.FC = () => {
       field: "Computer Science and Engineering",
       institution: "Anna University",
       period: "2023 - 2027",
-      grade: "8.2 CGPA",
+      grade: "8.23 CGPA",
       logo: "BIT",
       img: Bit, // Replace with: Bit.src or Bit
       websiteUrl: "https://bitsathy.ac.in/",
@@ -42,7 +42,7 @@ const EducationSection: React.FC = () => {
       degree: "Malar Matriculation Higher Secondary School",
       field: "Higher Secondary Education",
       period: "2021 - 2023",
-      grade: "92.38%",
+      grade: "93.1%",
       logo: "MMHSS",
       img: Malar, // Replace with: Malar.src or Malar
       websiteUrl: "https://www.malarmhsschool.com/",

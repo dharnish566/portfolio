@@ -2,7 +2,7 @@
 
 import React from 'react'
 import { motion } from 'framer-motion'
-import { Coffee, Github, Linkedin, Mail, ArrowUp, Twitter, Instagram, Youtube } from 'lucide-react'
+import { Coffee, Github, Linkedin, Mail, ArrowUp, Code2 } from 'lucide-react'
 
 const Footer = () => {
   const currentYear = new Date().getFullYear()
@@ -10,42 +10,28 @@ const Footer = () => {
   const socialLinks = [
     {
       icon: Github,
-      href: "https://github.com/thayanithi15-git",
+      href: "https://github.com/dharnish566",
       label: "GitHub",
       bg: "hover:bg-black",
       iconHover: "group-hover:text-white",
     },
     {
       icon: Linkedin,
-      href: "https://www.linkedin.com/in/thayanithi15",
+      href: "https://www.linkedin.com/in/dharnish566",
       label: "LinkedIn",
       bg: "hover:bg-[#0077b5]", // LinkedIn blue
       iconHover: "group-hover:text-white",
     },
     {
-      icon: Instagram,
-      href: "https://instagram.com/thayanithi_15",
-      label: "Instagram",
-      bg: "hover:bg-gradient-to-tr from-yellow-400 via-pink-500 to-purple-600", // Instagram gradient
-      iconHover: "group-hover:text-white",
-    },
-    {
-      icon: Youtube,
-      href: "https://youtube.com/@thayanithi",
-      label: "YouTube",
-      bg: "hover:bg-[#FF0000]", // YouTube red
-      iconHover: "group-hover:text-white",
-    },
-    {
-      icon: Twitter,
-      href: "https://x.com/Thayanithi887",
-      label: "Twitter",
-      bg: "hover:bg-[#1DA1F2]", // Twitter blue
+      icon: Code2,
+      href: "https://leetcode.com/u/dharnish_56644",
+      label: "LeetCode",
+      bg: "hover:bg-[#ffa116]",
       iconHover: "group-hover:text-white",
     },
     {
       icon: Mail,
-      href: "mailto:thayanithi2006s@gmail.com",
+      href: "mailto:pdharnishdharnish@gmail.com",
       label: "Email",
       bg: "hover:bg-gray-500",
       iconHover: "group-hover:text-white",
@@ -177,7 +163,7 @@ const Footer = () => {
               transition={{ delay: 1 }}
               className="text-sm text-muted-foreground pt-6 border-t border-border/30"
             >
-              <p>© {currentYear} Thayanithi S. All rights reserved.</p>
+              <p>© {currentYear} Dharnish P. All rights reserved.</p>
               <p className="mt-2 text-xs">Built with Next.js & Tailwind CSS</p>
             </motion.div>
           </motion.div>
@@ -204,7 +190,7 @@ const Footer = () => {
       >
         <div className="bg-gradient-to-r from-primary to-accent p-4 rounded-2xl shadow-2xl backdrop-blur-sm border border-primary/20">
           <div className="text-white font-black text-lg tracking-wider">
-            THAYANITHI S
+            DHARNISH P
           </div>
           <div className="text-white/80 text-xs mt-1">
             Full Stack Developer

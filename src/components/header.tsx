@@ -20,7 +20,6 @@ const Header = () => {
 
   const navItems = [
     { name: 'About', href: '#about', icon: User },
-    { name: 'Experience', href: '#experience', icon: Briefcase },
     { name: 'Projects', href: '#projects', icon: FolderOpen },
     { name: 'Education', href: '#education', icon: GraduationCap },
     { name: 'Contact', href: '#contact', icon: MessageCircle }
@@ -81,22 +80,24 @@ const Header = () => {
           {/* Logo */}
           <motion.div
             variants={logoVariants}
-            whileHover={{ scale: 1.05, rotate: 5 }}
+            whileHover={{ scale: 1.05, rotate: 6 }}
             whileTap={{ scale: 0.95 }}
             className="relative group cursor-pointer"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           >
             <div className="flex items-center space-x-2">
               <div className="relative">
                 <div
                   className={`
-    transition-all duration-300 ease-in-out
-    ${isScrolled
-                      ? " max-md:w-12 max-md:h-12 w-16 h-16 max-md:ml-5 rounded-xl flex items-center justify-center"
-                      : " max-md:w-12 max-md:h-12 w-20 h-20 mt-5 ml-5 rounded-xl flex items-center justify-center"
+                    transition-all duration-300 ease-in-out font-serif font-black italic text-3xl sm:text-4xl shadow-md
+                    flex items-center justify-center rounded-2xl border-2 border-foreground/90
+                    ${isScrolled
+                      ? "max-md:w-11 max-md:h-11 w-13 h-13 max-md:ml-5 bg-foreground text-background"
+                      : "max-md:w-12 max-md:h-12 w-16 h-16 mt-5 ml-5 max-md:mt-0 bg-transparent text-foreground"
                     }
-  `}
+                  `}
                 >
-                  <img src={theme === 'dark' ? '/T_Image_White.png' : '/T_Image_Black.png'} alt="logo" />
+                  D
                 </div>
               </div>
             </div>

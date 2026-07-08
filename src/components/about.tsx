@@ -61,7 +61,7 @@ const AboutSection = () => {
               About Me
             </motion.div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
-              Meet <span className="text-primary bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">Thayanithi</span>
+              Meet <span className="text-primary bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">Dharnish</span>
             </h2>
           </motion.div>
 
@@ -95,7 +95,7 @@ const AboutSection = () => {
                       transition={{ duration: 0.4 }}
                       className="w-full h-full cursor-pointer"
                     >
-                      <img src="/MeBlackSuit.png" alt="me" />
+                      <img src="/dharnish_pic.png" alt="me" />
                     </motion.div>
 
                   </div>
@@ -103,7 +103,7 @@ const AboutSection = () => {
                   {/* 
                   <img 
                     src="/path-to-your-image.jpg" 
-                    alt="Thayanithi S" 
+                    alt="Dharnish P" 
                     className="w-full h-full object-cover"
                   />
                   */}
@@ -119,13 +119,11 @@ const AboutSection = () => {
 
                 <div className="space-y-4 text-muted-foreground leading-relaxed">
                   <p className="text-lg">
-                    Passionate about creating modern web applications with clean, efficient code.
-                    I specialize in Next Js, React, TypeScript, JavaScript, Express, and Node.js to build scalable solutions.
+                    Hi, I'm Dharnish! Detail-oriented Full-Stack Developer with a strong background in Data Structures and Algorithms, enabling efficient problem-solving and system design.
                   </p>
 
                   <p>
-                    With a strong foundation in both frontend and backend development,
-                    I enjoy solving complex problems and bringing innovative ideas to life through technology.
+                    Hands-on experience in developing web applications using modern technologies across both frontend and backend. Additionally skilled in data analysis, contributing to building intelligent and data-driven solutions. Committed to continuous learning and delivering high-quality software.
                   </p>
                 </div>
               </div>
@@ -151,10 +149,10 @@ const AboutSection = () => {
                     <Mail className="w-4 h-4 text-primary" />
                   </div>
                   <a
-                    href="mailto:thayanithi2006s@gmail.com"
+                    href="mailto:pdharnishdharnish@gmail.com"
                     className="text-primary hover:text-primary/80 transition-colors duration-300 font-medium"
                   >
-                    thayanithi2006s@gmail.com
+                    pdharnishdharnish@gmail.com
                   </a>
                 </motion.div>
               </div>

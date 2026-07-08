@@ -16,7 +16,7 @@ const HeroSection = () => {
   }, [])
 
   // Get resume link from environment variable or fallback
-  const resumeLink = process.env.NEXT_PUBLIC_RESUME_DRIVE_LINK || "https://drive.google.com/file/d/1glUE-aanYT9BwxvJBjoAIVynuLLqm12N/view?usp=sharing";
+  const resumeLink = process.env.NEXT_PUBLIC_RESUME_DRIVE_LINK || "https://portfolio-siteweb.vercel.app/assets/download-CCQmLE12.pdf";
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -54,14 +54,13 @@ const HeroSection = () => {
   }
 
   const leftStats = [
-    { value: "1.5+", label: "YEARS EXPERIENCE", icon: Calendar },
-    { value: "4+", label: "PROJECTS COMPLETED", icon: FolderOpen }
+    { value: "3+", label: "PROJECTS COMPLETED", icon: FolderOpen },
+    { value: "5K+", label: "LINES OF CODE", icon: Code2 }
   ]
 
   const rightStats = [
-    { value: "30K+", label: "LINES OF CODE", icon: Code2 },
-    { value: "1.5K+", label: "COMMITS", icon: GitBranch },
-    { value: "300+", label: "DSA PROBLEMS", icon: Trophy }
+    { value: "200+", label: "COMMITS", icon: GitBranch },
+    { value: "250+", label: "DSA PROBLEMS", icon: Trophy }
   ]
 
   const scrollToContact = () => {
@@ -134,7 +133,7 @@ const HeroSection = () => {
                 <div className="w-2 h-2 bg-primary rounded-full animate-pulse" />
                 <span className="text-primary font-medium">PORTFOLIO 2026</span>
                 <span className="text-muted-foreground">•</span>
-                <span className="text-foreground">THAYANITHI</span>
+                <span className="text-foreground">DHARNISH P</span>
               </div>
             </motion.div>
 
@@ -148,13 +147,13 @@ const HeroSection = () => {
               {/* Main Title */}
               <motion.div variants={titleVariants} className="space-y-4">
                 <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-black leading-none tracking-tight">
-                  <div className='flex gap-3'>
+                  <div className='flex gap-3 justify-center'>
                     <span className="block text-foreground">FULL</span>
                     <span className="block">
                       <span className="text-primary bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">STACK</span>
                     </span>
                   </div>
-                  <span className="block text-foreground ml-20">DEVELOPER</span>
+                  <span className="block text-foreground mt-4">DEVELOPER</span>
                 </h1>
               </motion.div>
 
@@ -163,7 +162,7 @@ const HeroSection = () => {
                 variants={itemVariants}
                 className="text-lg sm:text-xl md:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed"
               >
-                Specializing in modern applications, full-stack development, and innovative user interfaces that bring ideas to life.
+                Focused on building scalable systems and clean user interfaces, I transform ideas into efficient, real-world web applications.
               </motion.p>
 
               {/* Action Buttons */}
@@ -360,7 +359,7 @@ const HeroSection = () => {
             >
               <div className="inline-flex max-md:mt-5 items-center gap-2 bg-card/60 backdrop-blur-sm border border-border/50 rounded-full px-4 py-2 text-xs">
                 <div className="w-2 h-2 bg-primary rounded-full animate-pulse" />
-                <span className="text-primary font-medium">THAYANITHI 2026</span>
+                <span className="text-primary font-medium">DHARNISH P 2026</span>
                 <span className="text-muted-foreground">•</span>
                 <span className="text-foreground">DEVELOPER</span>
               </div>
@@ -373,12 +372,11 @@ const HeroSection = () => {
               transition={{ delay: 0.4, duration: 0.8 }}
               className="mb-6"
             >
-              <h1 className="text-6xl font-black leading-tight tracking-tight">
-                <span className="block text-foreground">FULL</span>
+              <h1 className="text-5xl font-black leading-tight tracking-tight">
+                <span className="block text-foreground">FULL STACK</span>
                 <span className="text-primary bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-                  STACK
+                  DEVELOPER
                 </span>
-                <span className="block text-foreground">DEVELOPER</span>
               </h1>
             </motion.div>
 
@@ -389,7 +387,7 @@ const HeroSection = () => {
               transition={{ delay: 0.6, duration: 0.6 }}
               className="text-base text-muted-foreground mb-8 max-w-sm leading-relaxed"
             >
-              Specializing in modern applications and full-stack development
+              Focused on building scalable systems and clean user interfaces, I transform ideas into efficient, real-world web applications.
             </motion.p>
 
             {/* Mobile Stats */}
@@ -400,19 +398,19 @@ const HeroSection = () => {
               className="grid grid-cols-2 gap-4 mb-8 w-full max-w-xs"
             >
               <div className="bg-card/50 backdrop-blur-sm border border-border/50 rounded-xl p-4 text-center">
-                <div className="text-2xl font-black text-primary mb-1">1.5+</div>
-                <div className="text-xs text-muted-foreground">Years Exp</div>
-              </div>
-              <div className="bg-card/50 backdrop-blur-sm border border-border/50 rounded-xl p-4 text-center">
-                <div className="text-2xl font-black text-primary mb-1">30K+</div>
-                <div className="text-xs text-muted-foreground">Lines Code</div>
-              </div>
-              <div className="bg-card/50 backdrop-blur-sm border border-border/50 rounded-xl p-4 text-center">
-                <div className="text-2xl font-black text-primary mb-1">5+</div>
+                <div className="text-2xl font-black text-primary mb-1">3+</div>
                 <div className="text-xs text-muted-foreground">Projects</div>
               </div>
               <div className="bg-card/50 backdrop-blur-sm border border-border/50 rounded-xl p-4 text-center">
-                <div className="text-2xl font-black text-primary mb-1">300+</div>
+                <div className="text-2xl font-black text-primary mb-1">5K+</div>
+                <div className="text-xs text-muted-foreground">Lines Code</div>
+              </div>
+              <div className="bg-card/50 backdrop-blur-sm border border-border/50 rounded-xl p-4 text-center">
+                <div className="text-2xl font-black text-primary mb-1">200+</div>
+                <div className="text-xs text-muted-foreground">Commits</div>
+              </div>
+              <div className="bg-card/50 backdrop-blur-sm border border-border/50 rounded-xl p-4 text-center">
+                <div className="text-2xl font-black text-primary mb-1">250+</div>
                 <div className="text-xs text-muted-foreground">DSA Solved</div>
               </div>
             </motion.div>

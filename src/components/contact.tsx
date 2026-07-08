@@ -14,7 +14,8 @@ import {
   MessageCircle,
   ExternalLink,
   CheckCircle,
-  AlertCircle
+  AlertCircle,
+  Code2
 } from 'lucide-react'
 
 interface FormData {
@@ -77,7 +78,7 @@ const ContactSection: React.FC = () => {
         from_email: formData.email,
         subject: formData.subject,
         message: formData.message,
-        to_name: 'Thayanithi',
+        to_name: 'Dharnish P',
         reply_to: formData.email,
         timestamp: new Date().toLocaleString('en-US', {
           weekday: 'long',
@@ -136,20 +137,14 @@ const ContactSection: React.FC = () => {
     {
       icon: Mail,
       label: "Email",
-      value: "thayanithi2006s@gmail.com",
-      href: "mailto:thayanithi2006s@gmail.com"
+      value: "pdharnishdharnish@gmail.com",
+      href: "mailto:pdharnishdharnish@gmail.com"
     },
     {
       icon: MapPin,
       label: "Location",
       value: "Namakkal, Tamil Nadu, India",
       href: "https://www.google.com/maps/search/?api=1&query=Namakkal,+Tamil+Nadu,+India"
-    },
-    {
-      icon: Phone,
-      label: "Phone",
-      value: "+91 90253 91287",
-      href: "tel:+919025391287"
     }
   ]
 
@@ -157,25 +152,25 @@ const ContactSection: React.FC = () => {
     {
       icon: Github,
       label: "GitHub",
-      href: "https://github.com/thayanithi15-git",
+      href: "https://github.com/dharnish566",
       color: "hover:text-gray-900 dark:hover:text-white"
     },
     {
       icon: Linkedin,
       label: "LinkedIn",
-      href: "https://www.linkedin.com/in/thayanithi15/",
+      href: "https://www.linkedin.com/in/dharnish566/",
       color: "hover:text-blue-600"
     },
     {
-      icon: Twitter,
-      label: "Twitter",
-      href: "https://x.com/Thayanithi887",
-      color: "hover:text-blue-400"
+      icon: Code2,
+      label: "LeetCode",
+      href: "https://leetcode.com/u/dharnish_56644",
+      color: "hover:text-[#ffa116]"
     },
     {
       icon: Mail,
       label: "Email",
-      href: "mailto:thayanithi2006s@gmail.com",
+      href: "mailto:pdharnishdharnish@gmail.com",
       color: "hover:text-red-500"
     }
   ]

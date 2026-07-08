@@ -3,80 +3,45 @@
 import React from 'react'
 import { motion } from 'framer-motion'
 import { FolderOpen, ExternalLink, Github, Monitor } from 'lucide-react'
-import Eqrev from '../assets/projects/eqrev.png';
-import CNC from '../assets/projects/cnc.png';
-import Bitlinks from '../assets/projects/bitlinks.png';
-import Devrank from '../assets/projects/devrank.png';
+import Edurank from '../assets/projects/edurank.png';
+import Hotelease from '../assets/projects/hotelease.png';
+import SportsAcademy from '../assets/projects/sportsAcademy.png';
 
 const ProjectsSection = () => {
   const projects = [
     {
       id: 1,
-      title: "EQ REV",
-      subtitle: "Quick Commerce Analytics",
-      description: "EQREV specialize in scaling brands across Quick Commerce, we are not a traditional performance Marketing agency, EQREV are the strategic partner in your Quick Commerce growth.",
-      technologies: ["React.js", "Chart.js", "Recharts", "Tailwind CSS", "Hero UI", "Zustand Store"],
-      liveLink: "https://app.eqrev.com/",
-      githubLink: "",
-      image: Eqrev,
+      title: "Smart College Insight Platform",
+      subtitle: "COLLEGE RECOMMENDATION ENGINE & ANALYTICS",
+      description: "Architected a full-stack analytics platform integrating NAAC, NIRF, and TNEA datasets through automated Selenium web scraping, transforming scattered institutional data into a unified, structured PostgreSQL database. Designed a weighted multi-criteria ranking algorithm powering an intelligent recommendation engine, enabling personalized college matching through the Smart College Finder based on category, cutoff, branch, and location preferences. Engineered RESTful APIs and an interactive React.js dashboard with filtering, comparison, and visualization features, including an Admin Dashboard for dataset management and validation.",
+      technologies: ["React", "Python", "Express", "Selenium", "PostgreSQL", "REST APIs"],
+      liveLink: "https://edurank-dev.vercel.app/",
+      githubLink: "https://github.com/dharnish566/EduRank",
+      image: Edurank,
       position: "left"
     },
     {
       id: 2,
-      title: "CNC Vault",
-      subtitle: "CNC CONTROL HUB",
-      description: "Secure access to centralized machine programs, PLC logic, and configuration management.",
-      technologies: ["Next.js", "TypeScript", "Node.js", "Express.io", "MongoDB", "GCP", "ShadeCN"],
-      liveLink: "https://cnc-machines.vercel.app/",
-      githubLink: "",
-      image: CNC,
+      title: "Hotel Ease",
+      subtitle: "HOTEL MANAGEMENT SYSTEM",
+      description: "Developed a full-stack web application with JWT-based authentication implementing role-based access for users and admins, enabling secure room booking and system access control. Built user and admin modules for booking management, room handling, and hotel data control, ensuring efficient operations and secure data management.",
+      technologies: ["React", "Node.js", "Express", "MongoDB", "JWT Auth"],
+      liveLink: "https://bookmyhotel-sooty.vercel.app/",
+      githubLink: "https://github.com/dharnish566/Hotel_Mangament_System",
+      image: Hotelease,
       position: "right"
     },
     {
       id: 3,
-      title: "Bitlinks",
-      subtitle: "COLLEGE COMMUNITY NETWORK",
-      description: "Modern portfolio website featuring smooth animations, dark/light themes, and responsive design. Showcases projects with detailed case studies, interactive elements, and optimized performance for excellent user experience.",
-      technologies: ["Next.js", "Framer Motion", "Tailwind CSS", "TypeScript", "Vercel"],
-      liveLink: "https://bitlinks.bitsathy.ac.in/",
-      githubLink: "",
-      image: Bitlinks,
+      title: "MRK Sports Academy",
+      subtitle: "SPORTS TRAINING & REGISTRATION MANAGEMENT",
+      description: "MRK Sports Academy is a web-based platform designed to manage sports training programs and streamline student registrations. Users can explore various sports like Cricket, Badminton, Handball, and more, view training details, and register for their preferred programs through interactive forms. The system integrates with Google Sheets using Apps Script to store and manage registration data efficiently in real-time. It focuses on simplicity, accessibility, and a clean user interface for a smooth user experience.",
+      technologies: ["React", "Google Sheets API", "Apps Script", "CSS3", "HTML5"],
+      liveLink: "https://github.com/dharnish566/Sports_Academy",
+      githubLink: "https://github.com/dharnish566/Sports_Academy",
+      image: SportsAcademy,
       position: "left"
-    },
-    
-    {
-      id: 4,
-      title: "Dev Rank",
-      subtitle: "Developer Ranking Platform",
-      description: "Connection of Users with GitHub, LeetCode, and coding profiles to showcase their skills. To Get ranked in our developer community and the top recruiters discover the modern talents.",
-      technologies: ["Next.js", "Rapid API", "Data Scraping", "Tailwind CSS", "TypeScript", "Vercel"],
-      liveLink: "https://dev-rank.vercel.app/",
-      githubLink: "",
-      image: Devrank,
-      position: "right"
-    },
-    // {
-    //   id: 4,
-    //   title: "Molecular Solutions",
-    //   subtitle: "BIOLOGY PRODUCT DISPLAY",
-    //   description: "Biology-focused product showcase with embedded video demos, downloadable brochures, and responsive layout. The site features an iframe-based modal for media display, PDF downloads for product info, and a clean interface to help customers explore offerings in detail.",
-    //   technologies: ["React", "iFrame", "PDF.js", "Responsive CSS", "JavaScript"],
-    //   liveLink: "https://molecular-solutions.com",
-    //   githubLink: "https://github.com/thayanithi/molecular-solutions",
-    //   image: "/api/placeholder/600/400",
-    //   position: "right"
-    // },
-    // {
-    //   id: 5,
-    //   title: "E Commerce Website",
-    //   subtitle: "MODERN ONLINE STORE",
-    //   description: "Feature-rich e-commerce platform with a responsive landing page displaying multiple products and an admin panel for managing users and listings. Built with modern tech, it includes secure authentication, database integration, and a clean, attractive UI.",
-    //   technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Hero UI", "SQL ORM", "JWT"],
-    //   liveLink: "https://ecommerce-store.com",
-    //   githubLink: "https://github.com/thayanithi/ecommerce-store",
-    //   image: "/api/placeholder/600/400",
-    //   position: "left"
-    // },
+    }
   ]
 
   const containerVariants = {
